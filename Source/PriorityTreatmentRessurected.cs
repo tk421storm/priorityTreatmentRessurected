@@ -121,6 +121,7 @@ namespace TKS_PriorityTreatment
 
                 //rebuild both lists from scratch, which also drops anyone healed or removed since the last check
                 this.tendablePawns = SomeoneNeedsTreatment();
+                this.tendablePawns.SortBy(x => HealthUtility.TicksUntilDeathDueToBloodLoss(x));
                 this.tendablePlatforms = EntitiesNeedTreatment();
                 TKS_PriorityTreatment.NotifyScanFinished(this.map, this.tendablePawns.Count > 0 || this.tendablePlatforms.Count > 0);
 
