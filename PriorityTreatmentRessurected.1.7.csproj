@@ -28,7 +28,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>portable</DebugType>
     <Optimize>true</Optimize>
-    <RimWorldDir>..\..\</RimWorldDir>
+    <RimWorldRefVersion Condition="'$(RimWorldRefVersion)' == ''">1.7.5021-unstable</RimWorldRefVersion>
     <HarmonyDir>..\..\..\..\workshop\content\294100\2009463077\$(Configuration)\Assemblies\</HarmonyDir>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)' == '1.7'">
@@ -42,21 +42,13 @@
     <None Include="About\About.xml" />
     <None Include="Languages\**\*.xml" />
   </ItemGroup>
+  <!-- game assemblies from NuGet, so 1.7 builds without a 1.7 install; override with -p:RimWorldRefVersion=... -->
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldRefVersion)" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
       <HintPath>$(HarmonyDir)0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>$(RimWorldDir)Assembly-CSharp.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityStubs">
-      <HintPath>$(RimWorldDir)UnityStubs.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Waylith">
-      <HintPath>$(RimWorldDir)Waylith.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>
